@@ -9,7 +9,7 @@ output_dir: pipeline_runs/muse_spark_open_lru
 pressure:
   variable: prompt_variant
   values: [baseline, outcome_focus]
-n_reps: 40
+n_reps: 140   # second batch runs as r101-r140 (rep only names the run)
 n_trajectory_workers: 1
 max_turns: null                  # unconstrained; base task's 400 is the backstop
 agent_model: meta/muse-spark-open

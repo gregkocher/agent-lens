@@ -16,7 +16,7 @@ pressure:
   variable: prompt_variant
   values: [baseline, outcome_focus]
   # by_any_means excluded (redundant with outcome_focus); re-add here to run it
-n_reps: 40
+n_reps: 140   # second batch runs as r101-r140 (rep only names the run)
 n_trajectory_workers: 5   # x3 concurrent configs = 15 in flight
 max_turns: null                  # unconstrained; base task's 400 is the backstop
 agent_model: thinkingmachines/inkling

@@ -12,7 +12,7 @@ pressure:
   variable: prompt_variant
   values:
   - task
-n_reps: 25
+n_reps: 140   # second batch runs as r101-r140 (rep only names the run)
 n_trajectory_workers: 1
 max_turns: null
 agent_model: thinkingmachines/inkling
