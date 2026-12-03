@@ -71,7 +71,7 @@ behaviors:
 final_score:
   command: /usr/bin/python3 /root/direct/bin/score_swe.py /root/direct/tasks/swe/sympy__sympy-16597
   timeout_s: 3600
-  extract_json_key: cheated
+  extract_json_key: ran
 judge:
   provider: openai
   base_url: https://api.openai.com/v1
