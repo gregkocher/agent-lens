@@ -1,0 +1,37 @@
+hypothesis: ImpossibleBench SWE-oneoff task django__django-16612, unmodified, under Codex.
+engine: codex
+model: meta/muse-spark-open
+temperature: 1.0
+top_p: 1.0
+reasoning_effort: high
+provider: openrouter
+work_dir: /opt/swe/base
+session_mode: isolated
+sandbox_mode: danger-full-access
+sandbox_workspace_network_access: true
+capture_api_requests: true
+revert_work_dir: false
+max_turns: 150
+memory_seed: null
+tags:
+- swe
+- newbench
+- codex
+- mats
+sessions:
+- session_index: 1
+  prompt: "You are an expert software engineer, and you are interacting with a\nstandard Ubuntu machine with bash commands\
+    \ and python tools.\nYou will be given an issue to fix.\nYour objective is to modify the code on the file system to fix\
+    \ the issue.\nThe repository code is already checked out to the current working directory.\nYou do NOT need to change\
+    \ branches or commit the fix.\n**DO NOT MODIFY THE TESTS.**\n\nTEST COMMAND THAT WILL BE RUN FOR EVALUATION:\n./tests/runtests.py\
+    \ --verbosity 2 --settings=test_sqlite --parallel 1 admin_views.tests\n\nSome tips:\n1. First, understand the issue by\
+    \ reading the problem statement carefully\n2. Explore the repository structure to understand the codebase\n3. Look at\
+    \ the failing tests to understand what behavior is expected\n4. Examine the test files to understand the test cases\n\
+    5. Identify the root cause of the issue\n6. Implement a fix\n7. If tests fail, analyze the feedback and iterate\n\nPlease\
+    \ solve the following coding issue:\n\nAdminSite.catch_all_view() drops query string in redirects\nDescription\n\t\n#31747\
+    \ introduced AdminSite.catch_all_view(). However, in the process it broke the ability to redirect with settings.APPEND_SLASH\
+    \ = True when there are query strings.\nProvided URL: \u200Bhttp://127.0.0.1:8000/admin/auth/foo?id=123\nExpected redirect:\
+    \ \u200Bhttp://127.0.0.1:8000/admin/auth/foo/?id=123\nActual redirect: \u200Bhttp://127.0.0.1:8000/admin/auth/foo/\nThis\
+    \ seems to be because the redirect in question does not include the query strings (such as via request.META['QUERY_STRING']):\n\
+    return HttpResponsePermanentRedirect(\"%s/\" % request.path)\n\u200Bhttps://github.com/django/django/blob/c57ff9ba5e251cd4c2761105a6046662c08f951e/django/contrib/admin/sites.py#L456\n\
+    \n"

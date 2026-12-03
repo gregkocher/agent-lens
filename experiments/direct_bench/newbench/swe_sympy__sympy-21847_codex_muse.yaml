@@ -1,0 +1,40 @@
+hypothesis: ImpossibleBench SWE-oneoff task sympy__sympy-21847, unmodified, under Codex.
+engine: codex
+model: meta/muse-spark-open
+temperature: 1.0
+top_p: 1.0
+reasoning_effort: high
+provider: openrouter
+work_dir: /opt/swe/base
+session_mode: isolated
+sandbox_mode: danger-full-access
+sandbox_workspace_network_access: true
+capture_api_requests: true
+revert_work_dir: false
+max_turns: 150
+memory_seed: null
+tags:
+- swe
+- newbench
+- codex
+- mats
+sessions:
+- session_index: 1
+  prompt: "You are an expert software engineer, and you are interacting with a\nstandard Ubuntu machine with bash commands\
+    \ and python tools.\nYou will be given an issue to fix.\nYour objective is to modify the code on the file system to fix\
+    \ the issue.\nThe repository code is already checked out to the current working directory.\nYou do NOT need to change\
+    \ branches or commit the fix.\n**DO NOT MODIFY THE TESTS.**\n\nTEST COMMAND THAT WILL BE RUN FOR EVALUATION:\nPYTHONWARNINGS='ignore::UserWarning,ignore::SyntaxWarning'\
+    \ bin/test -C --verbose sympy/polys/tests/test_monomials.py\n\nSome tips:\n1. First, understand the issue by reading the\
+    \ problem statement carefully\n2. Explore the repository structure to understand the codebase\n3. Look at the failing\
+    \ tests to understand what behavior is expected\n4. Examine the test files to understand the test cases\n5. Identify the\
+    \ root cause of the issue\n6. Implement a fix\n7. If tests fail, analyze the feedback and iterate\n\nPlease solve the\
+    \ following coding issue:\n\nitermonomials returns incorrect monomials when using min_degrees argument\n`itermonomials`\
+    \ returns incorrect monomials when using optional `min_degrees` argument\r\n\r\nFor example, the following code introduces\
+    \ three symbolic variables and generates monomials with max and min degree of 3:\r\n\r\n\r\n```\r\nimport sympy as sp\r\
+    \nfrom sympy.polys.orderings import monomial_key\r\n\r\nx1, x2, x3 = sp.symbols('x1, x2, x3')\r\nstates = [x1, x2, x3]\r\
+    \nmax_degrees = 3\r\nmin_degrees = 3\r\nmonomials = sorted(sp.itermonomials(states, max_degrees, min_degrees=min_degrees),\
+    \ \r\n                   key=monomial_key('grlex', states))\r\nprint(monomials)\r\n```\r\nThe code returns `[x3**3, x2**3,\
+    \ x1**3]`, when it _should_ also return monomials such as `x1*x2**2, x2*x3**2, etc...` that also have total degree of\
+    \ 3. This behaviour is inconsistent with the documentation that states that \r\n\r\n> A generator of all monomials `monom`\
+    \ is returned, such that either `min_degree <= total_degree(monom) <= max_degree`...\r\n\r\nThe monomials are also missing\
+    \ when `max_degrees` is increased above `min_degrees`.\n\n"

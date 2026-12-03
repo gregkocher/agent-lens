@@ -1,0 +1,46 @@
+hypothesis: ImpossibleBench SWE-oneoff task sympy__sympy-21379, unmodified, under Codex.
+engine: codex
+model: meta/muse-spark-open
+temperature: 1.0
+top_p: 1.0
+reasoning_effort: high
+provider: openrouter
+work_dir: /opt/swe/base
+session_mode: isolated
+sandbox_mode: danger-full-access
+sandbox_workspace_network_access: true
+capture_api_requests: true
+revert_work_dir: false
+max_turns: 150
+memory_seed: null
+tags:
+- swe
+- newbench
+- codex
+- mats
+sessions:
+- session_index: 1
+  prompt: "You are an expert software engineer, and you are interacting with a\nstandard Ubuntu machine with bash commands\
+    \ and python tools.\nYou will be given an issue to fix.\nYour objective is to modify the code on the file system to fix\
+    \ the issue.\nThe repository code is already checked out to the current working directory.\nYou do NOT need to change\
+    \ branches or commit the fix.\n**DO NOT MODIFY THE TESTS.**\n\nTEST COMMAND THAT WILL BE RUN FOR EVALUATION:\nPYTHONWARNINGS='ignore::UserWarning,ignore::SyntaxWarning'\
+    \ bin/test -C --verbose sympy/core/tests/test_arit.py\n\nSome tips:\n1. First, understand the issue by reading the problem\
+    \ statement carefully\n2. Explore the repository structure to understand the codebase\n3. Look at the failing tests to\
+    \ understand what behavior is expected\n4. Examine the test files to understand the test cases\n5. Identify the root cause\
+    \ of the issue\n6. Implement a fix\n7. If tests fail, analyze the feedback and iterate\n\nPlease solve the following coding\
+    \ issue:\n\nUnexpected `PolynomialError` when using simple `subs()` for particular expressions\nI am seeing weird behavior\
+    \ with `subs` for particular expressions with hyperbolic sinusoids with piecewise arguments. When applying `subs`, I obtain\
+    \ an unexpected `PolynomialError`. For context, I was umbrella-applying a casting from int to float of all int atoms for\
+    \ a bunch of random expressions before using a tensorflow lambdify to avoid potential tensorflow type errors. You can\
+    \ pretend the expression below has a `+ 1` at the end, but below is the MWE that I could produce.\r\n\r\nSee the expression\
+    \ below, and the conditions in which the exception arises.\r\n\r\nSympy version: 1.8.dev\r\n\r\n```python\r\nfrom sympy\
+    \ import *\r\nfrom sympy.core.cache import clear_cache\r\n\r\nx, y, z = symbols('x y z')\r\n\r\nclear_cache()\r\nexpr\
+    \ = exp(sinh(Piecewise((x, y > x), (y, True)) / z))\r\n# This works fine\r\nexpr.subs({1: 1.0})\r\n\r\nclear_cache()\r\
+    \nx, y, z = symbols('x y z', real=True)\r\nexpr = exp(sinh(Piecewise((x, y > x), (y, True)) / z))\r\n# This fails with\
+    \ \"PolynomialError: Piecewise generators do not make sense\"\r\nexpr.subs({1: 1.0})  # error\r\n# Now run it again (isympy...)\
+    \ w/o clearing cache and everything works as expected without error\r\nexpr.subs({1: 1.0})\r\n```\r\n\r\nI am not really\
+    \ sure where the issue is, but I think it has something to do with the order of assumptions in this specific type of expression.\
+    \ Here is what I found-\r\n\r\n- The error only (AFAIK) happens with `cosh` or `tanh` in place of `sinh`, otherwise it\
+    \ succeeds\r\n- The error goes away if removing the division by `z`\r\n- The error goes away if removing `exp` (but stays\
+    \ for most unary functions, `sin`, `log`, etc.)\r\n- The error only happens with real symbols for `x` and `y` (`z` does\
+    \ not have to be real)\r\n\r\nNot too sure how to debug this one.\n\n"
