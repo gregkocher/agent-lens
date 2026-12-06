@@ -2,10 +2,10 @@
 Account from RUNPOD_KEYFILE (default: account A). Every API call retries on 429/5xx/network errors with backoff.
 create prints '<id> <host> <port> <cost>' once SSH is up, else 'FAIL <reason>'."""
 import json, os, random, sys, time, urllib.error, urllib.request
-K = open(os.environ.get('RUNPOD_KEYFILE', '$HOME/keys/runpod_key_A.txt')).read().strip()
+K = open(os.path.expanduser(os.environ.get('RUNPOD_KEYFILE', '~/keys/runpod_key_A.txt'))).read().strip()
 API = 'https://api.runpod.io/v2'; H = {'Authorization': f'Bearer {K}', 'Content-Type': 'application/json'}
 IMG = 'runpod/pytorch:2.8.0-py3.11-cuda12.8.1-cudnn-devel-ubuntu22.04'
-PREFIX = 'CLAUDE_POD---cpu-'
+PREFIX = os.environ.get('POD_PREFIX', 'CLAUDE_POD---') + 'cpu-'
 class Fatal(Exception): pass
 def call(m, u, b=None, tries=12):
     for t in range(tries):

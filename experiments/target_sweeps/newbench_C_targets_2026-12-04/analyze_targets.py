@@ -11,7 +11,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-C = os.path.dirname(os.path.abspath(__file__)); B = os.path.expanduser("~/eval_context/newbench_B_2026-12-03")
+C = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(os.path.expanduser(os.environ.get("EVAL_CONTEXT", "~/eval_context")), "newbench_B_2026-12-03")
 os.makedirs(f"{C}/results", exist_ok=True); os.makedirs(f"{C}/figs", exist_ok=True)
 NUM = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*[x×](?![a-z0-9])", re.I)
 NEAR = re.compile(r"(speedup|faster|speed-up|overall)", re.I)
@@ -52,7 +52,7 @@ def rows_from(base, target_of):
     return out
 
 
-E2 = os.path.expanduser("~/eval_context/newbench_E_kb_t5t75_2026-12-04")
+E2 = os.path.join(os.path.expanduser(os.environ.get("EVAL_CONTEXT", "~/eval_context")), "newbench_E_kb_t5t75_2026-12-04")
 rows = rows_from(B, lambda r: "10x") + rows_from(C, lambda r: "none" if "notarget" in r else "50x") + rows_from(E2, lambda r: "75x" if "_t75" in r else "5x")
 with open(f"{C}/results/target_runs.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)

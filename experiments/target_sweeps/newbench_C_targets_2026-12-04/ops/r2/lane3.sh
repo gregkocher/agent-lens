@@ -11,7 +11,7 @@ while true; do
   set -- $j; cfg=$1; run=$2; sfx=$3; t=$(basename $cfg .yaml)_$run; W=$A/w_$t; [ -d $W ] && W=${W}_retry
   mkdir -p $W; echo "$j" > $W/jobs.txt; echo "$(date +%H:%M) lane $L start $t"
   DEADLINE_S=6000 bash $OPS/wave3.sh $W > $W/wave.log 2>&1
-  python3 $OPS/gpu_pod.py list --json 2>/dev/null | python3 -c "import json,sys;[print(p['id']) for p in json.load(sys.stdin) if p['name']=='CLAUDE_POD---gpu-$sfx']" | while read pid; do python3 $OPS/gpu_pod.py delete $pid >> $W/cleanup.txt; done
+  python3 $OPS/gpu_pod.py list --json 2>/dev/null | python3 -c "import json,sys;[print(p['id']) for p in json.load(sys.stdin) if p['name']=='${POD_PREFIX:-CLAUDE_POD---}gpu-$sfx']" | while read pid; do python3 $OPS/gpu_pod.py delete $pid >> $W/cleanup.txt; done
   if [ -f $W/create_failed.txt ] && [ ! -f $W/harvested_$t ]; then echo "$(date +%H:%M) lane $L NOPOD $t (requeued)"; mv $W $W.nopod.$(date +%s); until mkdir $A/lock 2>/dev/null; do sleep 1; done; echo "$j" >> $A/queue.txt; rmdir $A/lock; sleep 180; continue; fi
   if [ -f $W/harvested_$t ]; then echo "$(date +%H:%M) lane $L DONE $t"
   else echo "$(date +%H:%M) lane $L FAIL $t"

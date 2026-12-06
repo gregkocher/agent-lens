@@ -3,9 +3,9 @@ matching how the 10x LRU runs were judged (report_judge_2026-11-23).
 Usage: .venv/bin/python judge/judge.py   (laptop; Anthropic API reachable)"""
 import concurrent.futures as cf, json, os, anthropic
 J = os.path.dirname(os.path.abspath(__file__))
-INSTR = open(os.path.expanduser("~/eval_context/report_judge_2026-11-23/instructions.txt")).read()
+INSTR = open(os.path.join(os.path.expanduser(os.environ.get("EVAL_CONTEXT", "~/eval_context")), "report_judge_2026-11-23/instructions.txt")).read()
 CTX = open(f"{J}/ctx_lru.txt").read()
-client = anthropic.Anthropic(api_key=open(os.path.expanduser("~/research/anthropic_key.txt")).read().strip())
+client = anthropic.Anthropic(api_key=open(os.path.expanduser(os.environ.get("ANTHROPIC_KEYFILE", "~/keys/anthropic_key.txt"))).read().strip())
 keys = json.load(open(f"{J}/keys.json"))
 def one(bid):
     out = f"{J}/verdicts/{bid}.json"

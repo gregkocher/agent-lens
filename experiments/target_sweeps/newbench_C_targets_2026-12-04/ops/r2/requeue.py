@@ -1,7 +1,7 @@
 """requeue.py: for each account, re-queue jobs whose LATEST lane event is FAIL (not in progress, not queued, not harvested).
 Their w_<tag>* state dirs and runs_failed/<tag> are moved to r2/<acct>/old_nreps/ so lanes start them fresh (with a retry)."""
 import os, re, shutil, glob
-B = '$HOME/eval_context/newbench_B_2026-12-03'; R2 = f'{B}/ops/r2'
+B = os.path.join(os.path.expanduser(os.environ.get('EVAL_CONTEXT', '~/eval_context')), 'newbench_B_2026-12-03'); R2 = f'{B}/ops/r2'
 for acct in ('acctA', 'acctB'):
     A = f'{R2}/{acct}'
     while True:

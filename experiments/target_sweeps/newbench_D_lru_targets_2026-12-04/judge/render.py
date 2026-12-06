@@ -1,6 +1,6 @@
 """Render harvested LRU trajectories for the judge (run with the agent-lens venv python). Writes inputs/<id>.txt + keys.json."""
 import glob, hashlib, json, os, shutil, sys, tempfile
-sys.path.insert(0, os.path.expanduser("~/research/agent-lens")); sys.path.insert(0, os.path.expanduser("~/research/agent-lens/src"))
+sys.path.insert(0, os.environ.get("AGENTLENS_DIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../..")))); sys.path.insert(0, os.path.join(os.environ.get("AGENTLENS_DIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))), "src"))
 from pathlib import Path
 from pipeline.render import render_trajectory
 from harness.reasoning_capture import attach_reasoning, records_from_raw_dumps

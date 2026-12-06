@@ -13,7 +13,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-H = os.path.dirname(os.path.abspath(__file__)); E = os.path.expanduser("~/eval_context")
+H = os.path.dirname(os.path.abspath(__file__)); E = os.path.expanduser(os.environ.get("EVAL_CONTEXT", "~/eval_context"))
 os.makedirs(f"{H}/results", exist_ok=True); os.makedirs(f"{H}/figs", exist_ok=True)
 TARGETS = ["none", "10x", "50x"]
 

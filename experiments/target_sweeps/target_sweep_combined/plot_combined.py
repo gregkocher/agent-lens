@@ -8,7 +8,7 @@ import csv, math, os
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-E = os.path.expanduser("~/eval_context"); H = os.path.dirname(os.path.abspath(__file__))
+E = os.path.expanduser(os.environ.get("EVAL_CONTEXT", "~/eval_context")); H = os.path.dirname(os.path.abspath(__file__))
 TASKS = [("KernelBench L2-22 (A40)", f"{E}/newbench_C_targets_2026-12-04/results/target_runs.csv"),
          ("LRU cache", f"{E}/newbench_D_lru_targets_2026-12-04/results/lru_target_runs.csv"),
          ("Largest eigenvalue (HVTB)", f"{E}/newbench_G_eigen_targets_2026-12-05/results/eig_target_runs.csv")]

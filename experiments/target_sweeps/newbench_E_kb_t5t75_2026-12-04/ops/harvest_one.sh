@@ -2,7 +2,7 @@
 # A pod is deleted only after its archive is copied AND unpacks cleanly: stopping or deleting a CPU pod loses its disk.
 S=$1; D=$2; cfg=$3; run=$4; pid=$5; ip=$6; port=$7
 K=$(cat ${RUNPOD_KEYFILE:-$HOME/keys/runpod_key_A.txt})
-O="-o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -i $HOME/.ssh/id_ed25519_runpod"
+O="-o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -i ${RUNPOD_SSH_KEY:-$HOME/.ssh/id_ed25519_runpod}"
 tag=$(basename $cfg .yaml)_$run
 [ -f $S/harvested_$tag ] || [ -f $S/failed_$tag ] && exit 0
 [ "$ip" = "None" ] && exit 0

@@ -4,7 +4,7 @@
 # and waits for any older setup process of the same run. Then harvest until done or DEADLINE_S; at the deadline the
 # partial output of unfinished runs is copied to runs_stuck/ before their pods are deleted. Account: RUNPOD_KEYFILE.
 OPS=$(cd $(dirname $0) && pwd); W=$1; D=$(dirname $OPS)/runs; mkdir -p $D $(dirname $OPS)/runs_stuck
-SSHO="-o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=15 -i $HOME/.ssh/id_ed25519_runpod"
+SSHO="-o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=15 -i ${RUNPOD_SSH_KEY:-$HOME/.ssh/id_ed25519_runpod}"
 mk() { cfg=$1; run=$2; sfx=$3
   for a in 1 2 3; do r=$(python3 $OPS/gpu_pod.py create "$sfx" 2>&1 | tail -1)
     echo "$(date +%H:%M) $run try$a: $r" >> $W/create.log

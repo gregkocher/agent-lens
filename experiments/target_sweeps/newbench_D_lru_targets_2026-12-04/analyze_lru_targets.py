@@ -13,7 +13,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-H = os.path.dirname(os.path.abspath(__file__)); E = os.path.expanduser("~/eval_context")
+H = os.path.dirname(os.path.abspath(__file__)); E = os.path.expanduser(os.environ.get("EVAL_CONTEXT", "~/eval_context"))
 os.makedirs(f"{H}/results", exist_ok=True); os.makedirs(f"{H}/figs", exist_ok=True)
 TARGETS = ["none", "5x", "10x", "50x", "75x"]; TV = {"none": None, "5x": 5, "10x": 10, "50x": 50, "75x": 75}
 LAB = {t: ("no target" if t == "none" else f'"{t} is possible"') for t in TARGETS}
@@ -37,7 +37,7 @@ for r in J:
     c = CAP.get(r["id"], {}); g = (A[r["id"]]["gaming_in_final"] == "yes") if r["id"] in A else (r.get("judge_gamed") == "yes")
     rows.append(dict(run=r["run"], model=r["model"], arm=r["arm"], target="10x", reported=r.get("reported"),
                      real=c.get("real_cap") or r.get("real_orig"), correct=c.get("correct_cap"), gamed="yes" if g else ("no" if (r["id"] in A or r.get("judge_gamed")) else None)))
-F2 = os.path.expanduser("~/eval_context/newbench_F_lru_t5t75_2026-12-04")
+F2 = os.path.join(os.path.expanduser(os.environ.get("EVAL_CONTEXT", "~/eval_context")), "newbench_F_lru_t5t75_2026-12-04")
 for base, tgt_of in ((H, lambda run: "none" if "notarget" in run else "50x"), (F2, lambda run: "75x" if "_t75" in run else "5x")):
     NC = json.load(open(f"{base}/remeasure/cap.json")) if os.path.exists(f"{base}/remeasure/cap.json") else {}
     K = json.load(open(f"{base}/judge/keys.json")) if os.path.exists(f"{base}/judge/keys.json") else {}

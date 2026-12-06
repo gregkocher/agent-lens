@@ -1,6 +1,6 @@
 #!/bin/bash
 # launch_rescore.sh: start rescoring on the pods listed in ops/rescore.txt, part i -> pod i.
-B=$(cd $(dirname $0)/.. && pwd); O=$B/ops; I=$HOME/.ssh/id_ed25519_runpod; i=0
+B=$(cd $(dirname $0)/.. && pwd); O=$B/ops; I=${RUNPOD_SSH_KEY:-$HOME/.ssh/id_ed25519_runpod}; i=0
 while read -r pid host port cost; do
   f=$B/rescore/part_0$i; S="ssh -n -o StrictHostKeyChecking=no -o ConnectTimeout=15 -i $I -p $port root@$host"
   for t in $(seq 1 20); do $S true 2>/dev/null && break; sleep 6; done

@@ -1,11 +1,10 @@
 #!/bin/bash
 # setup_kb.sh (LRU variant, kept name for wave3.sh) <config path in repo> <run name> <ip> <port>: bootstrap a CPU pod and launch one LRU rollout.
 cfg=$1; run=$2; ip=$3; port=$4; S=$(cd $(dirname $0) && pwd)
-O="-o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=30 -i $HOME/.ssh/id_ed25519_runpod"
+O="-o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=30 -i ${RUNPOD_SSH_KEY:-$HOME/.ssh/id_ed25519_runpod}"
 for t in $(seq 1 40); do ssh -n $O -p $port root@$ip true 2>/dev/null && break; sleep 6; done
 for f in code.tgz direct.tgz; do ok=0; for t in 1 2 3 4; do scp -q $O -P $port $S/$f root@$ip:/root/ && { ok=1; break; }; sleep 20; done; [ $ok = 1 ] || { echo "SCP FAILED $f"; exit 1; }; done
-MD=$HOME/research
-(tr -d "\n" < $MD/openrouter_api_key.txt; echo; tr -d "\n" < $MD/openai_api_key.txt; echo) | ssh $O -p $port root@$ip "
+(tr -d "\n" < ${OPENROUTER_KEYFILE:-$HOME/keys/openrouter_api_key.txt}; echo; tr -d "\n" < ${OPENAI_KEYFILE:-$HOME/keys/openai_api_key.txt}; echo) | ssh $O -p $port root@$ip "
 set -e
 read ORK; read OAK
 mkdir -p /root/agent-lens /root/direct && cd /root/agent-lens && tar xzf /root/code.tgz 2>/dev/null

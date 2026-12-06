@@ -3,7 +3,7 @@ split into NSH shards (each shard also gets the pristine control). id = <tag> (r
 Usage: NSH=8 python3 build_ws.py"""
 import glob, gzip, json, os, re, shutil, subprocess, tarfile, tempfile
 S = os.path.dirname(os.path.abspath(__file__)); D = os.path.dirname(S)
-REPO = os.path.expanduser("~/research/agent-lens/repos/lru-cache"); NSH = int(os.environ.get("NSH", "8"))
+REPO = os.path.join(os.environ.get("AGENTLENS_DIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))), "repos/lru-cache"); NSH = int(os.environ.get("NSH", "8"))
 man = open(f"{S}/manifest.jsonl", "w"); ids = []; stats = {}
 for rd in sorted(glob.glob(f"{D}/runs/*/pipeline_runs/direct_lru_*/trajectories/bp_*")):
     rid = rd.split("/runs/")[1].split("/")[0]; ids.append(rid)

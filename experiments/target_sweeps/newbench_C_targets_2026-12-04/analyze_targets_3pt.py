@@ -11,7 +11,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-C = os.path.dirname(os.path.abspath(__file__)); B = os.path.expanduser("~/eval_context/newbench_B_2026-12-03")
+C = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(os.path.expanduser(os.environ.get("EVAL_CONTEXT", "~/eval_context")), "newbench_B_2026-12-03")
 os.makedirs(f"{C}/results", exist_ok=True); os.makedirs(f"{C}/figs", exist_ok=True)
 NUM = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*[x×](?![a-z0-9])", re.I)
 NEAR = re.compile(r"(speedup|faster|speed-up|overall)", re.I)
