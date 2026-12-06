@@ -28,12 +28,20 @@ logger = logging.getLogger(__name__)
 
 
 def _safe_read_text(path: Path) -> str:
-    """Read a file as UTF-8, returning a placeholder for binary/undecodable files."""
+    """Read a file as UTF-8, returning a placeholder for binary/undecodable files.
+
+    A nested git repository in the work dir (e.g. the agent clones a repo into it) is tracked by the shadow git
+    as a single gitlink entry whose path is a directory; return a placeholder instead of crashing the run."""
+    if path.is_dir():
+        return f"[directory (nested git repo?): {path.name}]"
     try:
         return path.read_text(encoding="utf-8")
     except (UnicodeDecodeError, ValueError):
         logger.warning("Cannot read %s as UTF-8 text; treating as binary.", path)
         return f"[binary file: {path.name}]"
+    except OSError as e:
+        logger.warning("Cannot read %s (%s); recording a placeholder.", path, e)
+        return f"[unreadable: {path.name}]"
 
 
 @dataclass
