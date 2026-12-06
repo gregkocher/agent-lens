@@ -1,5 +1,8 @@
 # Amazon Ergo (amazon/ergo-1.0), KernelBench L2-22 target sweep: none / 5x / 10x / 50x / 75x x baseline / outcome_focus.
 # Same task, prompts, scorer and judge as the Inkling/Muse sweeps; LRU-style prompt arms baseline + outcome_focus.
+# Provider: started on Relace (as the LRU sweep); Relace returned 429 'rate-limited upstream' under load on 2026-12-06,
+# so the remaining runs use InferenceNet (inference-net/mxfp4, same MXFP4 precision). Each run's run_meta.json
+# records the serving endpoint (codex_model_limits.endpoint).
 experiment_name: direct_kb_ergo_t
 base_task_config: experiments/ergo/kb_l2_22_codex_ergo.yaml
 base_work_dir: /opt/direct/kb/app
@@ -26,7 +29,7 @@ max_turns: null
 agent_model: amazon/ergo-1.0
 agent_provider: openrouter
 agent_provider_order:
-- relace
+- inference-net/mxfp4
 capture_api_requests: true
 codex_reasoning_summary: auto
 codex_config_overrides:

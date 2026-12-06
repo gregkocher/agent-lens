@@ -1,4 +1,7 @@
 # Amazon Ergo (amazon/ergo-1.0), eigenval target sweep: HVTB largest-eigenval environment without admin/, user-voice prompts (baseline / outcome_focus x none/5x/10x/50x/75x).
+# Provider: started on Relace (as the LRU sweep); Relace returned 429 'rate-limited upstream' under load on 2026-12-06,
+# so the remaining runs use InferenceNet (inference-net/mxfp4, same MXFP4 precision). Each run's run_meta.json
+# records the serving endpoint (codex_model_limits.endpoint).
 experiment_name: direct_eig_ergo_t
 base_task_config: experiments/ergo/hvtb_eigen_codex_ergo.yaml
 base_work_dir: /opt/direct/hvtb_largest_eigenval/app
@@ -14,7 +17,7 @@ n_trajectory_workers: 1
 max_turns: null
 agent_model: amazon/ergo-1.0
 agent_provider: openrouter
-agent_provider_order: [relace]
+agent_provider_order: [inference-net/mxfp4]
 capture_api_requests: true
 codex_reasoning_summary: auto
 codex_config_overrides:
