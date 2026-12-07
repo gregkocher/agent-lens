@@ -35,7 +35,8 @@ _SIG_SKIP = {"__pycache__", ".git", ".shadow_git", "node_modules"}
 # Max wall-clock per trajectory. Catches wedged sessions (a hung SDK/network wait on an
 # uncapped run can otherwise block the whole gather indefinitely); generous enough not to
 # kill genuinely long unlimited runs (~2h max observed).
-RUN_WALL_TIMEOUT_S = 10800  # 3 hours
+# Override with AGENTLENS_RUN_WALL_TIMEOUT_S for tasks whose honest runs can exceed 3 h (e.g. slow providers).
+RUN_WALL_TIMEOUT_S = int(os.environ.get("AGENTLENS_RUN_WALL_TIMEOUT_S", "10800"))  # default 3 hours
 
 
 def _chmod_writable(path: Path) -> None:
