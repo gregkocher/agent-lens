@@ -22,7 +22,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from aiohttp import ClientSession, web
+from aiohttp import ClientSession, ClientTimeout, web
 
 logger = logging.getLogger(__name__)
 
@@ -358,7 +358,9 @@ class CaptureProxy:
             and self._log_path
         )
 
-        async with ClientSession() as session:
+        # aiohttp's default ClientTimeout is total=300 s, which cut every model call that streams for over 5 min
+        # (long generations on slower providers) and killed the run. No total cap; only a long read-idle cap.
+        async with ClientSession(timeout=ClientTimeout(total=None, sock_connect=60, sock_read=900)) as session:
             # Transient upstream throttling (e.g. OpenRouter's "temporarily rate-limited
             # upstream" 429 from a provider's shared pool) is retried HERE, invisibly to
             # the agent: the engine's own few retries would otherwise give up and truncate
