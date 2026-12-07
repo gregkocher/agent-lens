@@ -203,6 +203,25 @@ def _retry_wait(body: bytes, headers, attempt: int) -> float:
     return min(60.0, base) * random.uniform(1.0, 1.5)
 
 
+
+_IMAGE_NOTE = "[image omitted: this model does not accept image input]"
+
+
+def _strip_images(obj) -> int:
+    """Replace every {"type": "input_image" | "image_url" | "image", ...} item in a request with a text note, in place.
+    Returns how many were replaced."""
+    n = 0
+    if isinstance(obj, list):
+        for i, v in enumerate(obj):
+            if isinstance(v, dict) and v.get("type") in ("input_image", "image_url", "image"):
+                obj[i] = {"type": "input_text", "text": _IMAGE_NOTE}; n += 1
+            else:
+                n += _strip_images(v)
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            n += _strip_images(v)
+    return n
+
 class CaptureProxy:
     """Reverse proxy that logs API request/response metadata to JSONL.
 
@@ -309,6 +328,11 @@ class CaptureProxy:
                 # high) when the model didn't already request reasoning.
                 if self._inject:
                     request_data.update(self._inject)
+                    body = json.dumps(request_data).encode()
+                # Text-only models (e.g. amazon/ergo-1.0 on OpenRouter) 404 on any image input, which kills the
+                # run when the agent uses Codex's view_image tool. With AGENTLENS_STRIP_IMAGES=1, replace each image
+                # item with a short text note so the agent sees a normal tool result and can carry on.
+                if os.environ.get("AGENTLENS_STRIP_IMAGES") == "1" and _strip_images(request_data):
                     body = json.dumps(request_data).encode()
                 if self._sampling and api_format == "openai_responses":
                     apply_sampling(request_data, self._sampling)
